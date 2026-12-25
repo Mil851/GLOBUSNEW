@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Письмо Деду Морозу | Globus_91</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="form-section">
+    <span class="badge">Globus_91 • Новый Год 2027</span>
+    <h1>🎅 Письмо Деду Морозу</h1>
+    <p class="subtitle">Напиши своё желание на 2027 год и получи именную открытку с печатью Деда Мороза и предсказанием!</p>
+
+    <form id="santaForm">
+        <div class="input-group">
+            <label for="username">Твой ник или имя в ВК:</label>
+            <input type="text" id="username" placeholder="Например: @durov или Саня" required>
+        </div>
+
+        <div class="input-group">
+            <label for="behavior">Как ты вел себя в 2026 году?</label>
+            <select id="behavior">
+                <option value="Идеально (лайкал все посты)">😇 Идеально (лайкал все посты)</option>
+                <option value="Нормально (иногда сидел в ридонли)">😎 Нормально (иногда сидел в ридонли)</option>
+                <option value="Хулиганил в комментах">😈 Хулиганил в комментах, но я исправлюсь</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="wish">Текст письма / Твоё желание:</label>
+            <textarea id="wish" placeholder="Дорогой Дедушка Мороз, в 2027 году я очень хочу..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">🎄 Создать открытку и узнать судьбу</button>
+    </form>
+</div>
+
+<div class="container" id="result-section">
+    <span class="badge badge-green">Письмо оформлено!</span>
+    <h1>Твоя открытка готова 🎁</h1>
+    <p class="subtitle">Сохрани картинку и закинь её в комментарии под постом в <b>Globus_91</b>!</p>
+    
+    <canvas id="cardCanvas" width="800" height="500"></canvas>
+    
+    <button class="btn btn-green" id="downloadBtn">📥 Скачать открытку</button>
+    <button class="btn btn-secondary" onclick="location.reload()">Написать ещё одно</button>
+</div>
+
+<div class="footer">
+    Сделано специально для подписчиков <a href="https://vk.com" target="_blank">Globus_91</a> ❄️
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
