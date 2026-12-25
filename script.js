@@ -1,12 +1,13 @@
 const ADMIN_PASSWORD = "91";
 
-let defaultPosts = [
+let posts = JSON.parse(localStorage.getItem('globus_xf_posts')) || [
     {
         id: 1,
-        title: "🎄 Запустили новогодний сайт Globus_91!",
-        tag: "Важное",
-        date: "25.12.2026",
-        text: "Заполняй письмо Деду Морозу выше, скачивай свою именную открытку и кидай её в комменты под постом в ВК!"
+        title: "Запуск новогоднего интерактива Globus_91!",
+        tag: "Важно",
+        date: "Сегодня в 17:15",
+        author: "Модератор",
+        text: "Заполняйте форму выше, забирайте персональную открытку с предсказанием на 2027 год и кидайте её в комментарии под постом в ВК!"
     }
 ];
 
@@ -20,39 +21,30 @@ const predictions = [
 ];
 
 let isAdmin = false;
-let posts = JSON.parse(localStorage.getItem('globus_posts')) || defaultPosts;
-
-for (let i = 0; i < 35; i++) {
-    const snow = document.createElement('div');
-    snow.className = 'snowflake';
-    snow.textContent = '❄';
-    snow.style.left = Math.random() * 100 + 'vw';
-    snow.style.animationDuration = (Math.random() * 3 + 3) + 's';
-    snow.style.opacity = Math.random();
-    snow.style.fontSize = (Math.random() * 12 + 10) + 'px';
-    document.body.appendChild(snow);
-}
 
 function renderPosts() {
     const list = document.getElementById('postsList');
     list.innerHTML = '';
 
-    if (posts.length === 0) {
-        list.innerHTML = '<p class="subtitle">Пока постов нет.</p>';
-        return;
-    }
-
     posts.forEach(post => {
+        const prefixClass = post.tag === 'Важно' ? 'xf-prefix xf-prefix-red' : 'xf-prefix';
         const div = document.createElement('div');
-        div.className = 'post-item';
+        div.className = 'xf-thread';
         div.innerHTML = `
-            <div class="post-meta">
-                <span class="post-tag">${post.tag}</span>
-                <span>${post.date}</span>
+            <div class="xf-avatar">G91</div>
+            <div class="xf-thread-content">
+                <div class="xf-thread-title">
+                    <span class="${prefixClass}">${post.tag}</span>
+                    <span>${post.title}</span>
+                </div>
+                <div class="xf-thread-text">${post.text}</div>
+                <div class="xf-thread-meta">
+                    <span>${post.author}</span>
+                    <span class="xf-staff-badge">Команда форума</span>
+                    <span>• ${post.date}</span>
+                    ${isAdmin ? `<button class="del-btn" onclick="deletePost(${post.id})">Удалить</button>` : ''}
+                </div>
             </div>
-            <div class="post-title">${post.title}</div>
-            <div class="post-body">${post.text}</div>
-            ${isAdmin ? `<button class="delete-post-btn" onclick="deletePost(${post.id})">🗑 Удалить пост</button>` : ''}
         `;
         list.appendChild(div);
     });
@@ -63,13 +55,13 @@ document.getElementById('openAdminBtn').addEventListener('click', function() {
         document.getElementById('admin-panel').style.display = 'block';
         return;
     }
-    const pass = prompt("Введите пароль модератора:");
+    const pass = prompt("Введите пароль от ПУ Модератора:");
     if (pass === ADMIN_PASSWORD) {
         isAdmin = true;
         document.getElementById('admin-panel').style.display = 'block';
         renderPosts();
     } else if (pass !== null) {
-        alert("Неверный пароль!");
+        alert("Доступ запрещён: неверный пароль.");
     }
 });
 
@@ -82,34 +74,28 @@ document.getElementById('postForm').addEventListener('submit', function(e) {
     const title = document.getElementById('postTitle').value;
     const tag = document.getElementById('postTag').value;
     const text = document.getElementById('postText').value;
-    const today = new Date().toLocaleDateString('ru-RU');
+    const now = new Date();
+    const timeStr = now.toLocaleDateString('ru-RU') + ' в ' + now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
 
-    const newPost = {
+    posts.unshift({
         id: Date.now(),
         title: title,
         tag: tag,
-        date: today,
+        date: timeStr,
+        author: "Модератор",
         text: text
-    };
+    });
 
-    posts.unshift(newPost);
-    localStorage.setItem('globus_posts', JSON.stringify(posts));
+    localStorage.setItem('globus_xf_posts', JSON.stringify(posts));
     renderPosts();
     this.reset();
 });
 
 function deletePost(id) {
     posts = posts.filter(p => p.id !== id);
-    localStorage.setItem('globus_posts', JSON.stringify(posts));
+    localStorage.setItem('globus_xf_posts', JSON.stringify(posts));
     renderPosts();
 }
-
-document.getElementById('exportPostsBtn').addEventListener('click', function() {
-    const code = "let defaultPosts = " + JSON.stringify(posts, null, 4) + ";";
-    navigator.clipboard.writeText(code).then(() => {
-        alert("Готово! Код скопирован. Замени блок 'let defaultPosts = [...];' в начале файла script.js на GitHub, чтобы посты увидели все подписчики.");
-    });
-});
 
 document.getElementById('santaForm').addEventListener('submit', function(e) {
     e.preventDefault();
@@ -127,31 +113,31 @@ function generateCard(name, wish, prediction) {
     const ctx = canvas.getContext('2d');
 
     const grad = ctx.createLinearGradient(0, 0, 800, 500);
-    grad.addColorStop(0, '#14213d');
-    grad.addColorStop(1, '#000000');
+    grad.addColorStop(0, '#1c2128');
+    grad.addColorStop(1, '#0d1117');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 800, 500);
 
-    ctx.strokeStyle = '#f4a261';
+    ctx.strokeStyle = '#2b6cb0';
     ctx.lineWidth = 6;
     ctx.strokeRect(20, 20, 760, 460);
 
-    ctx.fillStyle = '#e63946';
-    ctx.font = 'bold 28px sans-serif';
+    ctx.fillStyle = '#58a6ff';
+    ctx.font = 'bold 26px sans-serif';
     ctx.fillText('КАНЦЕЛЯРИЯ ДЕДА МОРОЗА • GLOBUS_91', 50, 75);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 24px sans-serif';
     ctx.fillText(`Отправитель: ${name}`, 50, 130);
 
-    ctx.fillStyle = '#b8c4d9';
+    ctx.fillStyle = '#adbac7';
     ctx.font = 'italic 20px sans-serif';
     const shortWish = wish.length > 52 ? wish.substring(0, 52) + '...' : wish;
     ctx.fillText(`«${shortWish}»`, 50, 180);
 
-    ctx.fillStyle = 'rgba(244, 162, 97, 0.15)';
+    ctx.fillStyle = 'rgba(43, 108, 176, 0.2)';
     ctx.fillRect(50, 220, 700, 130);
-    ctx.fillStyle = '#f4a261';
+    ctx.fillStyle = '#58a6ff';
     ctx.font = 'bold 18px sans-serif';
     ctx.fillText('🔮 ВЕРДИКТ НА 2027 ГОД:', 70, 255);
     
@@ -161,17 +147,17 @@ function generateCard(name, wish, prediction) {
 
     ctx.beginPath();
     ctx.arc(670, 410, 50, 0, 2 * Math.PI);
-    ctx.strokeStyle = '#2a9d8f';
+    ctx.strokeStyle = '#3fb950';
     ctx.lineWidth = 4;
     ctx.stroke();
-    ctx.fillStyle = '#2a9d8f';
+    ctx.fillStyle = '#3fb950';
     ctx.font = 'bold 14px sans-serif';
     ctx.fillText('ОДОБРЕНО', 630, 405);
     ctx.fillText('2027', 652, 425);
 
-    ctx.fillStyle = '#718096';
+    ctx.fillStyle = '#768390';
     ctx.font = '16px sans-serif';
-    ctx.fillText('vk.com • Сообщество Globus_91', 50, 430);
+    ctx.fillText('Портал сообщества Globus_91', 50, 430);
 }
 
 document.getElementById('downloadBtn').addEventListener('click', function() {
