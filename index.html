@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -46,6 +46,48 @@
     
     <button class="btn btn-green" id="downloadBtn">📥 Скачать открытку</button>
     <button class="btn btn-secondary" onclick="location.reload()">Написать ещё одно</button>
+</div>
+
+<div class="container">
+    <div class="feed-header">
+        <h2>📢 Новости канала Globus_91</h2>
+        <button class="mod-toggle-btn" id="openAdminBtn">🔒 Админка</button>
+    </div>
+    <div id="postsList"></div>
+</div>
+
+<div class="container" id="admin-panel">
+    <div class="feed-header">
+        <h2>⚙️ Панель модератора</h2>
+        <button class="mod-toggle-btn" id="closeAdminBtn">✖ Закрыть</button>
+    </div>
+    <p class="subtitle">Создавай посты для ленты. Чтобы их увидели все на GitHub — нажми «Скопировать базу для GitHub» и замени массив в <b>script.js</b>.</p>
+
+    <form id="postForm">
+        <div class="input-group">
+            <label for="postTitle">Заголовок поста:</label>
+            <input type="text" id="postTitle" placeholder="Например: Итоги розыгрыша 30 декабря!" required>
+        </div>
+
+        <div class="input-group">
+            <label for="postTag">Тег / Категория:</label>
+            <select id="postTag">
+                <option value="Важное">🔥 Важное</option>
+                <option value="Конкурс">🎁 Конкурс</option>
+                <option value="Новости">📢 Новости</option>
+                <option value="Мемы">😂 Мемы</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="postText">Текст поста:</label>
+            <textarea id="postText" placeholder="Напиши текст новости..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-green">➕ Опубликовать пост</button>
+    </form>
+
+    <button class="btn btn-secondary" id="exportPostsBtn">📋 Скопировать код постов для GitHub</button>
 </div>
 
 <div class="footer">
